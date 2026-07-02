@@ -1,0 +1,67 @@
+{
+  "adminPin": "9999",
+  "employees": [
+    {
+      "id": "001",
+      "name": "Ana Perez",
+      "pin": "1001",
+      "active": true
+    },
+    {
+      "id": "002",
+      "name": "Bruno Gomez",
+      "pin": "1002",
+      "active": true
+    },
+    {
+      "id": "003",
+      "name": "Carla Ruiz",
+      "pin": "1003",
+      "active": true
+    }
+  ],
+  "punches": [
+    {
+      "id": "2e8db26c-ed9c-476a-b5dc-0e26f62637c7",
+      "iso": "2026-07-02T12:34:28.334Z",
+      "date": "2026-07-02",
+      "time": "09:34:28",
+      "timezone": "America/Buenos_Aires",
+      "employeeId": "001",
+      "employeeName": "Ana Perez",
+      "type": "Entrada",
+      "note": "",
+      "source": "Computadora",
+      "ip": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0"
+    },
+    {
+      "id": "c991243b-1c47-40e9-92ef-230bfaec149d",
+      "iso": "2026-07-02T12:34:35.498Z",
+      "date": "2026-07-02",
+      "time": "09:34:35",
+      "timezone": "America/Buenos_Aires",
+      "employeeId": "001",
+      "employeeName": "Ana Perez",
+      "type": "Entrada",
+      "note": "",
+      "source": "Computadora",
+      "ip": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0"
+    },
+    {
+      "id": "095f095a-730b-4a5f-9ec8-b39fc62b2675",
+      "iso": "2026-07-02T12:34:41.914Z",
+      "date": "2026-07-02",
+      "time": "09:34:41",
+      "timezone": "America/Buenos_Aires",
+      "employeeId": "001",
+      "employeeName": "Ana Perez",
+      "type": "Salida",
+      "note": "",
+      "source": "Computadora",
+      "ip": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema de fichaje</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <div>
+          <h1>Sistema de fichaje</h1>
+          <p id="clock">--:--</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Vistas">
+        <button class="tab is-active" type="button" data-view="punch">Fichar</button>
+        <button class="tab" type="button" data-view="admin">Administracion</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="view is-active" id="punch-view">
+        <div class="workspace-grid">
+          <section class="panel punch-panel" aria-labelledby="punch-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Personal</p>
+                <h2 id="punch-title">Registrar fichaje</h2>
+              </div>
+              <span class="status-dot" id="server-status">Activo</span>
+            </div>
+
+            <form id="punch-form" class="form-stack">
+              <label>
+                PIN
+                <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="0000" required>
+              </label>
+              <label>
+                Observacion
+                <input id="note" name="note" type="text" maxlength="180" placeholder="Opcional">
+              </label>
+              <div class="split-actions">
+                <button class="primary action-entry" type="submit" name="type" value="Entrada">Entrada</button>
+                <button class="primary action-exit" type="submit" name="type" value="Salida">Salida</button>
+              </div>
+            </form>
+
+            <div class="message" id="punch-message" role="status" aria-live="polite"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="recent-title">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Hoy</p>
+                <h2 id="recent-title">Ultimos fichajes</h2>
+              </div>
+              <button class="ghost" type="button" id="refresh-public">Actualizar</button>
+            </div>
+            <div class="record-list" id="recent-records"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="admin-view">
+        <div class="admin-shell">
+          <section class="panel admin-login" id="admin-login" aria-labelledby="admin-login-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Administrador</p>
+                <h2 id="admin-login-title">Ingresar</h2>
+              </div>
+            </div>
+            <form class="form-stack" id="admin-form">
+              <label>
+                PIN administrador
+                <input id="admin-pin" name="admin-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="0000" required>
+              </label>
+              <button class="primary" type="submit">Entrar</button>
+            </form>
+            <div class="message" id="admin-message" role="status" aria-live="polite"></div>
+          </section>
+
+          <div class="admin-area" id="admin-area" hidden>
+            <section class="metrics" aria-label="Resumen">
+              <div class="metric">
+                <span>Fichajes</span>
+                <strong id="metric-records">0</strong>
+              </div>
+              <div class="metric">
+                <span>Personal activo</span>
+                <strong id="metric-employees">0</strong>
+              </div>
+              <div class="metric">
+                <span>Horas estimadas</span>
+                <strong id="metric-hours">0 h</strong>
+              </div>
+            </section>
+
+            <section class="panel admin-tools" aria-labelledby="tools-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Datos</p>
+                  <h2 id="tools-title">Exportacion</h2>
+                </div>
+                <div class="toolbar">
+                  <button class="ghost" type="button" id="admin-refresh">Actualizar</button>
+                  <button class="primary" type="button" id="export-csv">Exportar CSV</button>
+                  <button class="danger" type="button" id="clear-records">Vaciar prueba</button>
+                </div>
+              </div>
+            </section>
+
+            <div class="admin-grid">
+              <section class="panel" aria-labelledby="records-title">
+                <div class="panel-heading compact">
+                  <div>
+                    <p class="eyebrow">Registros</p>
+                    <h2 id="records-title">Fichajes</h2>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Empleado</th>
+                        <th>Tipo</th>
+                        <th>Dispositivo</th>
+                      </tr>
+                    </thead>
+                    <tbody id="records-table"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel" aria-labelledby="employees-title">
+                <div class="panel-heading compact">
+                  <div>
+                    <p class="eyebrow">Equipo</p>
+                    <h2 id="employees-title">Personal</h2>
+                  </div>
+                </div>
+
+                <form id="employee-form" class="employee-form">
+                  <label>
+                    ID
+                    <input id="employee-id" type="text" placeholder="004" required>
+                  </label>
+                  <label>
+                    Nombre
+                    <input id="employee-name" type="text" placeholder="Nombre y apellido" required>
+                  </label>
+                  <label>
+                    PIN
+                    <input id="employee-pin" type="text" inputmode="numeric" placeholder="1004" required>
+                  </label>
+                  <button class="primary" type="submit">Guardar</button>
+                </form>
+
+                <div class="employee-list" id="employee-list"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
